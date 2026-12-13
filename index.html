@@ -1147,9 +1147,17 @@ function unlockAudio() {
             .catch(() => { /* blocked: sound simply stays off */ });
   });
 }
-// a soft, short "tock": a falling sine blip plus a breath of filtered noise
+// the landing-page button sound (assets/sfx/click.mp3); falls back to a soft synthesized "tock" if it can't play
+const clickEl = new Audio("assets/sfx/click.mp3");
+clickEl.preload = "auto";
 function playClick() {
-  if (!audioCtx || !soundOn) return;
+  if (!soundOn) return;
+  clickEl.currentTime = 0; clickEl.volume = 1;
+  const p = clickEl.play();
+  if (p) p.catch(() => playSynthClick());
+}
+function playSynthClick() {
+  if (!audioCtx) return;
   const t = audioCtx.currentTime + .005, out = audioCtx.destination;
   const o = audioCtx.createOscillator(), g = audioCtx.createGain(), lp = audioCtx.createBiquadFilter();
   o.type = "sine"; o.frequency.setValueAtTime(1150, t); o.frequency.exponentialRampToValueAtTime(480, t + .08);

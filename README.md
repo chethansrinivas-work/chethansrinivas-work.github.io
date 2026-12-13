@@ -8,5 +8,6 @@ Static site (HTML + three.js) — open `index.html` through any web server, or v
 **Credits**
 - Design credit: [Ridin Dinesh](https://kerago.co), whose “step inside my mind” portfolio inspired this one
 - Music: “Deep Space Atmosphere” by Low Atmos, “Space” by Leberch, “Deep Space” by Valentina Lopez (via Pixabay)
+- Button sound: “Click Buttons UI Menu Sounds Effects (Button 13)” by Skyscraper_seven (via Pixabay)
 - Narration voice generated with VoiceStudio (OmniVoice)
 - 3D: three.js · depth estimate: Depth Anything V2
